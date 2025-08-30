@@ -1,0 +1,134 @@
+<div class="row">
+    <div class="col-8">
+        <div class="row">
+
+            @for (item of appointmentList; track $index) {
+            <div class="col-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{item.name}}</h5>
+                        <h6 class="card-subtitle mb-2 text-body-secondary">{{item.mobileNo}}</h6>
+                        <p class="card-text">{{item.naration}}</p>
+                        <a href="#" class="card-link">{{item.appointmentTime}}</a>
+                        <!-- <a href="#" class="card-link">Another link</a> -->
+                    </div>
+                </div>
+            </div>
+            }
+
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="card">
+            <div class="card-header bg-secondary">
+                New Appointment
+            </div>
+            <div class="card-body">
+                <form class="">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="d-flex flex-row align-items-center mb-4">
+                                <i class="fa fa-user fa-lg me-1 fa-fw"></i>
+                                <div class="mb-0">
+                                    <input type="text" name="name" id="form3Example1c" placeholder="Enter Name"
+                                        class="form-control" [(ngModel)]="newAppointment.name">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="d-flex flex-row align-items-center mb-4">
+                                <i class="fa fa-phone fa-lg me-1 fa-fw"></i>
+                                <div class="mb-0">
+                                    <input type="text" name="mobileNo" id="form3Example1c" placeholder="Enter Mobile No"
+                                        class="form-control" [(ngModel)]="newAppointment.mobileNo">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex flex-row align-items-center mb-4">
+                                <i class="fa fa-map-marker fa-lg me-1 fa-fw"></i>
+                                <div class="mb-0">
+                                    <input type="text" name="city" id="form3Example1c" placeholder="Enter City"
+                                        class="form-control" [(ngModel)]="newAppointment.city">
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="d-flex flex-row align-items-center mb-4">
+                                <i class="fa fa-calendar fa-lg me-1 fa-fw"></i>
+                                <div class="mb-0">
+                                    <input type="text" name="age" id="form3Example1c" placeholder="Enter Age"
+                                        class="form-control" [(ngModel)]="newAppointment.age">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex flex-row align-items-center mb-4">
+                                <i class="fa fa-plus-circle fa-lg me-1 fa-fw"></i>
+                                <div class=" flex-fill mb-0">
+                                    <input type="checkbox" [(ngModel)]="newAppointment.isFirstVisit" name="isFirstVisit"
+                                        id="form3Example3c" />Is isFirstVisit
+                                    Time
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex flex-row align-items-center mb-4">
+                                <i class="fa fa-user fa-lg me-1 fa-fw"></i>
+                                <div class="mb-0">
+                                    <input type="radio" name="gender" id="form3Example1c"
+                                        [(ngModel)]="newAppointment.gender" value="Male" />
+                                    Male
+                                    <input type="radio" name="gender" id="form3Example1c"
+                                        [(ngModel)]="newAppointment.gender" value="FeMale" />
+                                    FeMale
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="d-flex flex-row align-items-center mb-4">
+                                <i class="fa fa-user fa-lg me-1 fa-fw"></i>
+                                <div class="mb-0">
+                                    <input type="date" name="appointmentDate" id="form3Example1c" class="form-control"
+                                        [(ngModel)]="newAppointment.appointmentDate">
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex flex-row align-items-center mb-4">
+                                <i class="fa fa-clock fa-lg me-1"></i>
+                                <div class="mb-0">
+                                    <input type="text" name="appointmentTime" id="form3Example1c"
+                                        placeholder="Enter Appointment Time" class="form-control"
+                                        [(ngModel)]="newAppointment.appointmentTime">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-row align-items-center mb-4">
+                        <i class="fa fa-file-text fa-lg me-1 fa-fw"></i>
+                        <div class=" flex-fill mb-0">
+                            <textarea name="naration" placeholder="Enter Naration" rows="3" class="form-control"
+                                [(ngModel)]="newAppointment.naration"></textarea>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center mx-4 mb-3 mb-lg-4">
+                        <button type="button" (click)="bookAppointment()" class="btn btn-primary btn-lg"> Book
+                            Appointment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
